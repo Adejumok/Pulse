@@ -21,3 +21,15 @@ logging:
   level:
     com.example.notification: INFO
     org.apache.kafka: WARN
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+springdoc.info:
+  title: Notification Service API
+  description: Kafka-backed notification producer
+  version: 1.0.0
