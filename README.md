@@ -91,33 +91,6 @@ Content-Type: application/json
 http://localhost:8080/swagger-ui.html
 ```
 
-## Project structure
-
-```
-src/main/java/com/example/notification/
-├── controller/
-│   ├── NotificationController.java      # POST /api/notifications
-│   └── GlobalExceptionHandler.java      # 400 responses for validation errors
-├── producer/
-│   └── NotificationProducer.java        # Publishes events to Kafka
-├── consumer/
-│   └── NotificationConsumer.java        # Reads from Kafka, dispatches to handlers
-├── handler/
-│   ├── NotificationHandler.java         # Interface — one impl per channel
-│   ├── EmailNotificationHandler.java    # Stub: logs only, replace with SES/SendGrid
-│   └── InAppNotificationHandler.java    # Stub: logs only, replace with push/websocket
-├── event/
-│   └── NotificationEvent.java           # Kafka payload (userId, message, channel, timestamp)
-├── dto/
-│   └── NotificationRequest.java         # REST request body
-├── model/
-│   └── NotificationChannel.java         # Enum: EMAIL, IN_APP
-└── config/
-    ├── KafkaProducerConfig.java
-    ├── KafkaConsumerConfig.java
-    └── KafkaTopics.java
-```
-
 ## Adding a new channel
 
 1. Add the value to `NotificationChannel.java`
